@@ -1,0 +1,520 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Charlotte Balcher – Physiology & Medical Sciences and French student at the University of Arizona." />
+  <title>Charlotte Balcher | Resume</title>
+  <style>
+    /* ---------- Theme variables ---------- */
+    :root {
+      --primary: #0C234B;      /* Navy */
+      --accent: #AB0520;       /* Red */
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --text: #1d2433;
+      --muted: #5b6475;
+      --border: #e2e6ee;
+      --shadow: 0 4px 14px rgba(12, 35, 75, 0.08);
+    }
+    [data-theme="dark"] {
+      --primary: #8fb3ff;
+      --accent: #ff6b81;
+      --bg: #0f1420;
+      --card: #182033;
+      --text: #e8ecf4;
+      --muted: #a4adbf;
+      --border: #2a344a;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: linear-gradient(135deg, #0C234B 0%, #1E5288 60%, #AB0520 100%);
+      color: #fff;
+      padding: 3rem 1.5rem 4.5rem;
+      text-align: center;
+      position: relative;
+    }
+    header h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: 0.5px; }
+    header .tagline { font-size: 1.1rem; opacity: 0.9; margin-top: 0.4rem; }
+    header .location { font-size: 0.95rem; opacity: 0.8; margin-top: 0.3rem; }
+
+    .theme-toggle {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(255,255,255,0.15); color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 999px; padding: 0.4rem 0.9rem;
+      cursor: pointer; font-size: 0.9rem;
+    }
+    .theme-toggle:hover, .theme-toggle:focus-visible { background: rgba(255,255,255,0.3); }
+
+    /* ---------- Tabs ---------- */
+    .tabs-wrapper { max-width: 1000px; margin: -2.5rem auto 0; padding: 0 1rem; position: relative; }
+    [role="tablist"] {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      background: var(--card); border-radius: 14px;
+      padding: 0.5rem; box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    [role="tab"] {
+      flex: 1 1 auto;
+      background: transparent; border: none;
+      color: var(--muted); font-size: 0.95rem; font-weight: 600;
+      padding: 0.7rem 1rem; border-radius: 10px; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    [role="tab"]:hover { color: var(--primary); background: var(--bg); }
+    [role="tab"][aria-selected="true"] { background: var(--accent); color: #fff; }
+    [role="tab"]:focus-visible, summary:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--primary); outline-offset: 2px;
+    }
+
+    /* ---------- Panels ---------- */
+    main { max-width: 1000px; margin: 2rem auto 3rem; padding: 0 1rem; }
+    [role="tabpanel"] { animation: fadeIn 0.35s ease; }
+    [role="tabpanel"][hidden] { display: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    h2 { color: var(--primary); margin-bottom: 1.2rem; font-size: 1.7rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem; margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .card-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+    .card h3 { font-size: 1.2rem; }
+    .org { color: var(--accent); font-weight: 600; }
+    .date {
+      font-size: 0.85rem; color: var(--muted); background: var(--bg);
+      padding: 0.2rem 0.7rem; border-radius: 999px; border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    ul.bullets { margin: 0.8rem 0 0 1.2rem; }
+    ul.bullets li { margin-bottom: 0.35rem; }
+
+    /* ---------- Expandable details ---------- */
+    details { margin-top: 1rem; border-top: 1px dashed var(--border); padding-top: 0.8rem; }
+    summary {
+      cursor: pointer; font-weight: 600; color: var(--primary);
+      list-style: none; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸"; transition: transform 0.2s; display: inline-block; }
+    details[open] summary::before { transform: rotate(90deg); }
+    details p, details ul { margin-top: 0.7rem; color: var(--text); }
+    details ul { margin-left: 1.2rem; }
+    .prompt { color: var(--muted); font-style: italic; }
+
+    /* ---------- Stats & tags ---------- */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat .label { color: var(--muted); font-size: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .tag {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.88rem;
+    }
+
+    /* ---------- Observation hours bar ---------- */
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-top: 0.8rem; }
+    .bar { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0; transition: width 1s ease; }
+
+    /* ---------- Grids ---------- */
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+    .course { background: var(--bg); border-left: 4px solid var(--accent); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.93rem; }
+    .course strong { display: block; color: var(--primary); }
+
+    a { color: var(--accent); }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      padding: 0.7rem 1.4rem; border-radius: 10px; font-weight: 600; margin: 0.4rem 0.4rem 0 0;
+    }
+    .contact-line { margin-top: 1rem; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+
+    @media (max-width: 600px) {
+      [role="tab"] { flex: 1 1 45%; font-size: 0.85rem; padding: 0.6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙 Dark</button>
+  <h1>Charlotte Balcher</h1>
+  <p class="tagline">Physiology &amp; Medical Sciences + French | Pre-Physical Therapy</p>
+  <p class="location">Beaverton, OR • Tucson, AZ</p>
+</header>
+
+<div class="tabs-wrapper">
+  <div role="tablist" aria-label="Resume sections">
+    <button role="tab" id="tab-overview"   aria-controls="panel-overview"   aria-selected="true"  tabindex="0">Overview</button>
+    <button role="tab" id="tab-education"  aria-controls="panel-education"  aria-selected="false" tabindex="-1">Education</button>
+    <button role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1">Experience</button>
+    <button role="tab" id="tab-leadership" aria-controls="panel-leadership" aria-selected="false" tabindex="-1">Leadership</button>
+    <button role="tab" id="tab-clinical"   aria-controls="panel-clinical"   aria-selected="false" tabindex="-1">Clinical</button>
+    <button role="tab" id="tab-skills"     aria-controls="panel-skills"     aria-selected="false" tabindex="-1">Skills</button>
+    <button role="tab" id="tab-contact"    aria-controls="panel-contact"    aria-selected="false" tabindex="-1">Contact</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+    <h2>Hello, I'm Charlotte</h2>
+    <div class="stats">
+      <div class="card stat"><div class="num">4.0</div><div class="label">Cumulative GPA</div></div>
+      <div class="card stat"><div class="num">79</div><div class="label">PT Observation Hours</div></div>
+      <div class="card stat"><div class="num">2</div><div class="label">Majors</div></div>
+      <div class="card stat"><div class="num">FR</div><div class="label">Bilingual French</div></div>
+    </div>
+    <div class="card">
+      <p>
+        I am a University of Arizona student double majoring in Physiology and Medical Sciences (Exercise Emphasis)
+        and French, graduating in December 2026. My hands-on experience spans outpatient physical therapy,
+        collegiate athletic training, and clinical observation in both pediatric and geriatric settings.
+        I'm especially interested in how movement, rehabilitation, and patient-centered care help people
+        regain strength and function across the lifespan.
+      </p>
+      <p class="prompt" style="margin-top:0.8rem;">
+        [Optional: Add a sentence about what first sparked your interest in rehabilitation or physical therapy.]
+      </p>
+      <div class="tags">
+        <span class="tag">Rehabilitation</span>
+        <span class="tag">Athletic Training Modalities</span>
+        <span class="tag">Exercise Physiology</span>
+        <span class="tag">Patient Care</span>
+        <span class="tag">Bilingual (English / French)</span>
+        <span class="tag">Leadership</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section role="tabpanel" id="panel-education" aria-labelledby="tab-education" tabindex="0" hidden>
+    <h2>Education</h2>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>University of Arizona</h3>
+          <span class="org">Tucson, AZ</span>
+        </div>
+        <span class="date">Graduating Dec 2026</span>
+      </div>
+      <ul class="bullets">
+        <li><strong>Majors:</strong> Physiology and Medical Sciences with Exercise Emphasis; French</li>
+        <li><strong>GPA:</strong> 4.0</li>
+        <li><strong>Honors:</strong> Dean's List with Distinction; Academic Year Highest Academic Distinction (2023–2024)</li>
+      </ul>
+
+      
+
+      
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Study Abroad – Institute for American Universities</h3>
+          <span class="org">Aix-en-Provence, France</span>
+        </div>
+        <span class="date">05/2025 – 08/2025</span>
+      </div>
+      <ul class="bullets">
+        <li>Completed FREN 301: Advanced French and HIS 314: France During the Occupation.</li>
+        <li>Lived with a host family, building independence, cultural awareness, and adaptability.</li>
+      </ul>
+      
+    </article>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="0" hidden>
+    <h2>Work Experience</h2>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Rehabilitation Aide</h3>
+          <span class="org">Athletico Physical Therapy</span>
+        </div>
+        <span class="date">02/2025 – Present</span>
+      </div>
+      <ul class="bullets">
+        <li>Guide patients through exercise programs as directed by physical therapists to support adherence to treatment plans.</li>
+        <li>Monitor patient exercise form and provide modifications under supervision of physical therapists.</li>
+        <li>Maintain a safe, clean treatment environment by sanitizing equipment and preparing spaces for patient care.</li>
+      </ul>
+      
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Athletic Training Technician</h3>
+          <span class="org">University of Arizona Athletics</span>
+        </div>
+        <span class="date">09/2024 – Present</span>
+      </div>
+      <ul class="bullets">
+        <li>Assist with care of student athletes under supervision of athletic trainers.</li>
+        <li>Perform treatments including cupping, electrical stimulation, ultrasound, heat, and ice.</li>
+        <li>Sanitize tables and modalities, clean water bottles and coolers, and organize equipment.</li>
+        <li>Document treatment and rehabilitation programs in the electronic medical record.</li>
+      </ul>
+      
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Sales Floor Associate</h3>
+          <span class="org">Nordstrom Rack</span>
+        </div>
+        <span class="date">08/2022 – 08/2026</span>
+      </div>
+      <ul class="bullets">
+        <li>Assisted customers with selections, fitting rooms, and a fast, friendly checkout experience.</li>
+        <li>Restocked and arranged the sales floor and maintained store cleanliness to help drive sales.</li>
+        <li>Started in Beaverton, OR and transferred to Tucson, AZ while attending university.</li>
+      </ul>
+      
+    </article>
+  </section>
+
+  <!-- ================= LEADERSHIP ================= -->
+  <section role="tabpanel" id="panel-leadership" aria-labelledby="tab-leadership" tabindex="0" hidden>
+    <h2>Leadership Experience</h2>
+    <p style="margin-bottom:1rem;color:var(--muted);">Alpha Epsilon Delta: Pre-Professional Health Honorary</p>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Executive Board – Treasurer</h3>
+          <span class="org">Alpha Epsilon Delta</span>
+        </div>
+        <span class="date">11/2025 – Present</span>
+      </div>
+      <ul class="bullets">
+        <li>Manage semester budgets and coordinate member dues payments.</li>
+        <li>Facilitate scholarship opportunities for members to further their academic careers.</li>
+      </ul>
+      
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Board Member – Alumni Chair</h3>
+          <span class="org">Alpha Epsilon Delta</span>
+        </div>
+        <span class="date">11/2024 – 11/2025</span>
+      </div>
+      <ul class="bullets">
+        <li>Communicated with alumni via email and LinkedIn.</li>
+        <li>Shared alumni perspectives and contact information with members to facilitate communication and mentorship.</li>
+      </ul>
+      
+    </article>
+  </section>
+
+  <!-- ================= CLINICAL ================= -->
+  <section role="tabpanel" id="panel-clinical" aria-labelledby="tab-clinical" tabindex="0" hidden>
+    <h2>Clinical Observation</h2>
+
+    <div class="card">
+      <h3>Observation Hours</h3>
+      <div class="bar-label"><span>Outpatient Pediatric</span><span>63 hrs</span></div>
+      <div class="bar"><div class="bar-fill" data-width="80%"></div></div>
+      <div class="bar-label"><span>Inpatient Geriatric</span><span>16 hrs</span></div>
+      <div class="bar"><div class="bar-fill" data-width="20%"></div></div>
+      <p style="margin-top:0.8rem;color:var(--muted);">Total: 79 hours across two very different patient populations.</p>
+    </div>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Physical Therapy Shadowing</h3>
+          <span class="org">Sabino Canyon Rehabilitation and Care Center, Tucson, AZ</span>
+        </div>
+        <span class="date">08/2026</span>
+      </div>
+      <ul class="bullets">
+        <li>Observed a physical therapist providing care in a skilled nursing facility.</li>
+        <li>Observed treatment of patients with injuries, diseases, and age-related conditions affecting strength and function.</li>
+        <li>Gained insight into collaboration among PTs, OTs, nurses, and rehabilitation technicians.</li>
+        <li>Completed 16 hours of inpatient geriatric rehabilitation observation.</li>
+      </ul>
+      
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h3>Volunteer</h3>
+          <span class="org">Inspire Physical Therapy, Beaverton, OR</span>
+        </div>
+        <span class="date">05/2024 – 08/2024</span>
+      </div>
+      <ul class="bullets">
+        <li>Observed PT care of pediatric patients aged 0–18 under supervision of licensed physical therapists.</li>
+        <li>Prepared rooms for patient care: folding laundry, stocking rooms, organizing the shared gym, sanitizing between patients, and changing linens.</li>
+        <li>Completed 63 hours of outpatient pediatric rehabilitation observation.</li>
+      </ul>
+      
+    </article>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" tabindex="0" hidden>
+    <h2>Certifications &amp; Skills</h2>
+
+    <article class="card">
+      <div class="card-header">
+        <h3>Adult CPR/AED Certification</h3>
+        <span class="date">08/2025 – 08/2027</span>
+      </div>
+      <span class="org">American Red Cross</span>
+    </article>
+
+    <article class="card">
+      <h3>Athletic Training Modalities</h3>
+      <div class="tags">
+        <span class="tag">Electrical Stimulation</span>
+        <span class="tag">Ultrasound</span>
+        <span class="tag">HIVAMAT</span>
+        <span class="tag">Cupping Therapy</span>
+        <span class="tag">IASTM</span>
+        <span class="tag">EMR Documentation</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>Languages</h3>
+      <div class="tags">
+        <span class="tag">English: Native</span>
+        <span class="tag">French: Bilingual Proficiency</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="0" hidden>
+    <h2>Get in Touch</h2>
+    <div class="card">
+      <p>I'm always happy to connect about rehabilitation, physiology, or opportunities in healthcare.</p>
+      <a class="btn" href="mailto:charlottebalcher@arizona.edu">✉ Email Me</a>
+      <!-- Optional: uncomment and add your LinkedIn URL -->
+      <!-- <a class="btn" href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a> -->
+      <!-- Optional: link a PDF copy of your resume -->
+      <!-- <a class="btn" href="Charlotte_Balcher_Resume.pdf" download>Download Resume</a> -->
+      <p class="contact-line">
+        <strong>Email:</strong>
+        <a href="mailto:charlottebalcher@arizona.edu">charlottebalcher@arizona.edu</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="year"></span> Charlotte Balcher</footer>
+
+<script>
+  // ---------- Accessible tabs ----------
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activateTab(tab, setFocus = true) {
+    tabs.forEach(t => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', selected);
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(p => p.hidden = p.id !== tab.getAttribute('aria-controls'));
+    if (setFocus) tab.focus();
+    history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+    if (tab.id === 'tab-clinical') animateBars();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', e => {
+      let idx = null;
+      if (e.key === 'ArrowRight') idx = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft')  idx = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') idx = 0;
+      if (e.key === 'End')  idx = tabs.length - 1;
+      if (idx !== null) { e.preventDefault(); activateTab(tabs[idx]); }
+    });
+  });
+
+  // Open a tab from the URL (e.g., yoursite.com/#clinical)
+  const hashTab = document.getElementById('tab-' + location.hash.slice(1));
+  if (hashTab) activateTab(hashTab, false);
+
+  // ---------- Animated observation-hour bars ----------
+  function animateBars() {
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      bar.style.width = '0';
+      requestAnimationFrame(() => setTimeout(() => bar.style.width = bar.dataset.width, 50));
+    });
+  }
+
+  // ---------- Dark mode (remembers preference) ----------
+  const toggle = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+  function setTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    toggle.textContent = mode === 'dark' ? '☀️ Light' : '🌙 Dark';
+    localStorage.setItem('theme', mode);
+  }
+  toggle.addEventListener('click', () => {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
